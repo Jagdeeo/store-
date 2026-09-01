@@ -4,6 +4,7 @@ import { userModel } from "../models/user_model.js";
 import { generateOTP, hashOTP, getLockDuration } from "../utils/otp.js";
 import { sendOTPEmail } from "../mail/all_mail_fromate.js";
 import {valid_name,Valid_emil,Valid_pass} from "../validation/validation.js"
+import { UploadImage } from "../img/allimagefoprmat.js";
 import dotenv from "dotenv"
 dotenv.config({quiet:true})
 
@@ -296,8 +297,11 @@ export const login_user = async (req, res) => {
 
 export const update_profile = async (req, res) => {
   try {
+  
     const userId = req.user.userId;
-    const { first_name, last_name, gender, profile_img } = req.body;
+    const file=req.file;
+    const { first_name, last_name, gender} = req.body;
+    console.log(profile_img)
 
     const user = await userModel.findById(userId);
     if (!user) {
@@ -315,15 +319,12 @@ export const update_profile = async (req, res) => {
     // Validate gender
     if (gender !== undefined) {
       if (!["male", "female", "other"].includes(gender)) {
-        return res.status(400).json({
-          success: false,
-          message: "Invalid gender",
-        });
-      }
-      user.gender = gender;
-    }
-
-    await user.save();
+        return res.status(400).json({success: false,message: "Invalid gender",});} user.gender = gender;}
+   
+        await user.save();
+    
+    const imgurl=await UploadImage(file.path)
+    
 
     return res.status(200).json({
       success: true,

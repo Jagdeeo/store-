@@ -13,7 +13,7 @@ router.post("/resend-otp", resend_user_otp);
 router.post("/login", login_user);
 
 // PROFILE ROUTES
-router.patch("/profile", auth, update_profile);
+router.put("/profile", auth, update_profile);
 
 // ADDRESS ROUTES
 router.post("/address", auth, add_address);
